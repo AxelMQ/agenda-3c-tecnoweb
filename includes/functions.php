@@ -135,4 +135,97 @@ function mostrarMensaje($mensaje, $tipo = 'info') {
     
     return "<div class='alert {$clase}'>{$mensaje}</div>";
 }
+
+// Función para generar tarjetas de credenciales desde JSON
+function generarTarjetasCredenciales($tipo = 'login') {
+    require_once __DIR__ . '/json_storage.php';
+    
+    $credenciales = obtenerCredencialesParaMostrar();
+    
+    if (empty($credenciales)) {
+        return '<p>No hay credenciales disponibles.</p>';
+    }
+    
+    $html = '';
+    $indice_amigo = 1;
+    
+    foreach ($credenciales as $cred) {
+        // Determinar clase CSS según el grupo
+        $clase_card = 'friend';
+        $badge = '👤 USER';
+        $avatar = '👤';
+        $rol = 'Usuario Estándar';
+        
+        if ($cred['grup_cod'] == 2) {
+            $clase_card = 'owner';
+            $badge = ($tipo == 'login') ? 'Propietario' : '👑 ADMIN';
+            $avatar = '👑';
+            $rol = ($tipo == 'login') ? 'Administrador' : 'Acceso Completo';
+        }
+        
+        // Generar HTML según el tipo
+        if ($tipo == 'login') {
+            // Formato para login.php
+            $html .= '
+            <div class="credential-card ' . $clase_card . '">
+                <div class="credential-badge">' . htmlspecialchars($badge) . '</div>
+                <div class="credential-header">
+                    <div class="credential-avatar">' . $avatar . '</div>
+                    <div class="credential-title">
+                        <h3>' . htmlspecialchars($cred['nombre']) . '</h3>
+                        <span class="credential-role">' . htmlspecialchars($rol) . '</span>
+                    </div>
+                </div>
+                <div class="credential-info">
+                    <div class="credential-field">
+                        <span class="field-label">CI:</span>
+                        <span class="field-value" data-value="' . htmlspecialchars($cred['ci']) . '">' . htmlspecialchars($cred['ci']) . '</span>
+                        <button class="btn-copy" onclick="copyToClipboard(\'' . htmlspecialchars($cred['ci']) . '\')">
+                            📋 Copiar
+                        </button>
+                    </div>
+                    <div class="credential-field">
+                        <span class="field-label">Pass:</span>
+                        <span class="field-value" data-value="' . htmlspecialchars($cred['password']) . '">' . htmlspecialchars($cred['password']) . '</span>
+                        <button class="btn-copy" onclick="copyToClipboard(\'' . htmlspecialchars($cred['password']) . '\')">
+                            📋 Copiar
+                        </button>
+                    </div>
+                </div>
+            </div>
+            ';
+        } else {
+            // Formato para index.php
+            $nombre_display = $cred['grup_cod'] == 2 ? 'Propietario' : ('Amigo ' . $indice_amigo++);
+            
+            $html .= '
+            <div class="credential-card ' . $clase_card . '">
+                <div class="credential-badge">' . htmlspecialchars($badge) . '</div>
+                <div class="credential-header">
+                    <div class="credential-avatar">' . $avatar . '</div>
+                    <div class="credential-title">
+                        <h3>' . htmlspecialchars($nombre_display) . '</h3>
+                        <span class="credential-role">' . htmlspecialchars($rol) . '</span>
+                    </div>
+                </div>
+                <div class="credential-info">
+                    <div class="credential-field">
+                        <span class="field-label">CI:</span>
+                        <span class="field-value">' . htmlspecialchars($cred['ci']) . '</span>
+                    </div>
+                    <div class="credential-field">
+                        <span class="field-label">Password:</span>
+                        <span class="field-value">' . htmlspecialchars($cred['password']) . '</span>
+                    </div>
+                </div>
+                <div class="credential-actions">
+                    <button class="btn-copy" onclick="copyCredentials(\"' . htmlspecialchars($cred['ci']) . '\", \"' . htmlspecialchars($cred['password']) . '\")">📋 Copiar</button>
+                </div>
+            </div>
+            ';
+        }
+    }
+    
+    return $html;
+}
 ?>
