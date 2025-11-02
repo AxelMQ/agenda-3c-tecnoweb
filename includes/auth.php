@@ -5,43 +5,12 @@
  * Desarrollado por: Axel Mamani
  */
 
-require_once __DIR__ . '/../config/database.php';
+// Usar JSON en lugar de MySQL para simplificar
+require_once __DIR__ . '/json_storage.php';
 
-// Función para autenticar usuario
+// Función para autenticar usuario (usa JSON)
 function autenticarUsuario($ci, $password) {
-    try {
-        $pdo = conectarDB();
-        
-        $stmt = $pdo->prepare("
-            SELECT p.*, g.grup_cod, g.grup_name 
-            FROM persona p 
-            JOIN permiso pr ON p.per_cod = pr.per_cod 
-            JOIN grupo g ON pr.grup_cod = g.grup_cod 
-            WHERE p.per_cod = ? AND pr.perm_pass = ? AND pr.perm_est = true
-        ");
-        
-        $stmt->execute([$ci, $password]);
-        $usuario = $stmt->fetch();
-        
-        if ($usuario) {
-            // Iniciar sesión
-            if (session_status() == PHP_SESSION_NONE) {
-                session_start();
-            }
-            
-            $_SESSION['nivel'] = $usuario['grup_cod'];
-            $_SESSION['ci'] = trim($usuario['per_cod']);
-            $_SESSION['usuario'] = trim($usuario['per_nom']) . ' ' . trim($usuario['per_appm']);
-            $_SESSION['grupo'] = $usuario['grup_name'];
-            
-            return true;
-        }
-        
-        return false;
-    } catch(PDOException $e) {
-        error_log("Error de autenticación: " . $e->getMessage());
-        return false;
-    }
+    return autenticarUsuarioJSON($ci, $password);
 }
 
 // Función para cerrar sesión
@@ -66,16 +35,9 @@ function esAmigo() {
     return $usuario['nivel'] == 1;
 }
 
-// Función para obtener todos los usuarios
+// Función para obtener todos los usuarios (usa JSON)
 function obtenerUsuarios() {
-    try {
-        $pdo = conectarDB();
-        $stmt = $pdo->query("SELECT * FROM persona ORDER BY per_nom, per_appm");
-        return $stmt->fetchAll();
-    } catch(PDOException $e) {
-        error_log("Error al obtener usuarios: " . $e->getMessage());
-        return [];
-    }
+    return obtenerUsuariosJSON();
 }
 
 // Función para agregar nuevo usuario
@@ -129,86 +91,18 @@ function agregarUsuario($datos) {
     }
 }
 
-// Función para obtener un amigo por CI
+// Función para obtener un amigo por CI (usa JSON)
 function obtenerAmigo($per_cod) {
-    try {
-        $pdo = conectarDB();
-        $stmt = $pdo->prepare("SELECT * FROM persona WHERE per_cod = ?");
-        $stmt->execute([$per_cod]);
-        return $stmt->fetch();
-    } catch(PDOException $e) {
-        error_log("Error al obtener amigo: " . $e->getMessage());
-        return false;
-    }
+    return obtenerAmigoJSON($per_cod);
 }
 
-// Función para listar amigos (personas con grupo 1 - Amigos)
+// Función para listar amigos (usa JSON)
 function listarAmigos() {
-    try {
-        $pdo = conectarDB();
-        $stmt = $pdo->prepare("
-            SELECT p.* 
-            FROM persona p
-            JOIN permiso pr ON p.per_cod = pr.per_cod
-            WHERE pr.grup_cod = 1 AND p.per_est = true
-            ORDER BY p.per_nom, p.per_appm
-        ");
-        $stmt->execute();
-        return $stmt->fetchAll();
-    } catch(PDOException $e) {
-        error_log("Error al listar amigos: " . $e->getMessage());
-        return [];
-    }
+    return listarAmigosJSON();
 }
 
-// Función para actualizar datos de un amigo
+// Función para actualizar datos de un amigo (usa JSON)
 function actualizarAmigo($per_cod, $datos) {
-    try {
-        $pdo = conectarDB();
-        $pdo->beginTransaction();
-        
-        // Preparar campos a actualizar
-        $campos = [];
-        $valores = [];
-        
-        if (isset($datos['nombre'])) {
-            $campos[] = "per_nom = ?";
-            $valores[] = $datos['nombre'];
-        }
-        if (isset($datos['telefono'])) {
-            $campos[] = "per_telf = ?";
-            $valores[] = $datos['telefono'];
-        }
-        if (isset($datos['celular'])) {
-            $campos[] = "per_cel = ?";
-            $valores[] = $datos['celular'];
-        }
-        if (isset($datos['email'])) {
-            $campos[] = "per_email = ?";
-            $valores[] = $datos['email'];
-        }
-        if (isset($datos['foto'])) {
-            $campos[] = "per_foto = ?";
-            $valores[] = $datos['foto'];
-        }
-        
-        if (empty($campos)) {
-            return false;
-        }
-        
-        $valores[] = $per_cod;
-        
-        $sql = "UPDATE persona SET " . implode(", ", $campos) . " WHERE per_cod = ?";
-        $stmt = $pdo->prepare($sql);
-        $stmt->execute($valores);
-        
-        $pdo->commit();
-        return true;
-        
-    } catch(PDOException $e) {
-        $pdo->rollback();
-        error_log("Error al actualizar amigo: " . $e->getMessage());
-        return false;
-    }
+    return actualizarAmigoJSON($per_cod, $datos);
 }
 ?>
