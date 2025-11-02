@@ -40,55 +40,9 @@ function obtenerUsuarios() {
     return obtenerUsuariosJSON();
 }
 
-// Función para agregar nuevo usuario
+// Función para agregar nuevo usuario (usa JSON)
 function agregarUsuario($datos) {
-    try {
-        $pdo = conectarDB();
-        $pdo->beginTransaction();
-        
-        // Insertar persona
-        $stmt = $pdo->prepare("
-            INSERT INTO persona (per_cod, per_nom, per_appm, per_prof, per_telf, per_cel, per_email, per_dir, per_fnac, per_lnac, per_est) 
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, true)
-        ");
-        
-        $stmt->execute([
-            $datos['ci'],
-            $datos['nombre'],
-            $datos['apellido'],
-            $datos['profesion'],
-            $datos['telefono'],
-            $datos['celular'],
-            $datos['email'],
-            $datos['direccion'],
-            $datos['fecha_nac'],
-            $datos['lugar_nac']
-        ]);
-        
-        // Insertar permiso (por defecto como amigo)
-        $stmt = $pdo->prepare("
-            INSERT INTO permiso (per_cod, grup_cod, perm_pass, perm_fini, perm_ffin, perm_est) 
-            VALUES (?, 1, ?, ?, ?, true)
-        ");
-        
-        $fecha_inicio = date("Y-m-d");
-        $fecha_fin = date("Y-m-d", strtotime("+365 days"));
-        
-        $stmt->execute([
-            $datos['ci'],
-            $datos['password'],
-            $fecha_inicio,
-            $fecha_fin
-        ]);
-        
-        $pdo->commit();
-        return true;
-        
-    } catch(PDOException $e) {
-        $pdo->rollback();
-        error_log("Error al agregar usuario: " . $e->getMessage());
-        return false;
-    }
+    return agregarUsuarioJSON($datos);
 }
 
 // Función para obtener un amigo por CI (usa JSON)

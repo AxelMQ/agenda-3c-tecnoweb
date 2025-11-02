@@ -188,5 +188,91 @@ function obtenerUsuariosJSON() {
     
     return $usuarios;
 }
+
+// Función para agregar nuevo usuario en JSON
+function agregarUsuarioJSON($datos) {
+    $datos_json = leerDatosJSON();
+    
+    // Verificar si ya existe el CI
+    foreach ($datos_json['personas'] as $persona) {
+        if ($persona['per_cod'] == $datos['ci']) {
+            return false; // Ya existe
+        }
+    }
+    
+    // Agregar nueva persona
+    $nueva_persona = [
+        'per_cod' => $datos['ci'],
+        'per_nom' => $datos['nombre'],
+        'per_appm' => $datos['apellido'],
+        'per_prof' => $datos['profesion'] ?? 'Estudiante',
+        'per_telf' => $datos['telefono'],
+        'per_cel' => $datos['celular'],
+        'per_email' => $datos['email'],
+        'per_dir' => $datos['direccion'],
+        'per_fnac' => $datos['fecha_nac'],
+        'per_lnac' => $datos['lugar_nac'],
+        'per_foto' => null,
+        'per_est' => true,
+        'grup_cod' => 1 // Por defecto como amigo
+    ];
+    
+    $datos_json['personas'][] = $nueva_persona;
+    
+    // Agregar permiso (por defecto como amigo)
+    $fecha_inicio = date("Y-m-d");
+    $fecha_fin = date("Y-m-d", strtotime("+365 days"));
+    
+    $nuevo_permiso = [
+        'per_cod' => $datos['ci'],
+        'grup_cod' => 1,
+        'perm_pass' => $datos['password'],
+        'perm_fini' => $fecha_inicio,
+        'perm_ffin' => $fecha_fin,
+        'perm_est' => true
+    ];
+    
+    $datos_json['permisos'][] = $nuevo_permiso;
+    
+    return guardarDatosJSON($datos_json);
+}
+
+// Función para obtener credenciales desde JSON (para mostrar en login/index)
+function obtenerCredencialesParaMostrar() {
+    $datos = leerDatosJSON();
+    $credenciales = [];
+    
+    foreach ($datos['personas'] as $persona) {
+        // Buscar permiso
+        $permiso = null;
+        foreach ($datos['permisos'] as $p) {
+            if ($p['per_cod'] == $persona['per_cod'] && $p['perm_est'] == true) {
+                $permiso = $p;
+                break;
+            }
+        }
+        
+        if ($permiso) {
+            // Buscar grupo
+            $grupo = null;
+            foreach ($datos['grupos'] as $g) {
+                if ($g['grup_cod'] == $permiso['grup_cod']) {
+                    $grupo = $g;
+                    break;
+                }
+            }
+            
+            $credenciales[] = [
+                'ci' => $persona['per_cod'],
+                'password' => $permiso['perm_pass'],
+                'nombre' => $persona['per_nom'] . ' ' . $persona['per_appm'],
+                'grupo' => $grupo ? $grupo['grup_name'] : 'Usuario',
+                'grup_cod' => $permiso['grup_cod']
+            ];
+        }
+    }
+    
+    return $credenciales;
+}
 ?>
 
