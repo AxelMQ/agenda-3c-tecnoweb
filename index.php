@@ -5,7 +5,9 @@
  * Desarrollado por: Axel Mamani
  */
 
-// Redirigir a la página principal organizada usando ruta absoluta
-header("Location: pages/index.php");
+require_once __DIR__ . '/config/paths.php';
+
+// Redirigir a la página principal usando ruta dinámica
+header("Location: " . path('pages/index.php'));
 exit();
 ?>

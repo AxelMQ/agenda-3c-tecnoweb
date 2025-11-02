@@ -39,8 +39,44 @@ function url($ruta = '') {
 
 // Función para generar rutas absolutas desde la raíz del proyecto
 function path($ruta = '') {
-    // Usar rutas absolutas desde la raíz del proyecto
-    return '/agenda3c/' . ltrim($ruta, '/');
+    // Detectar automáticamente el directorio base del proyecto
+    if (!isset($_SERVER['SCRIPT_NAME'])) {
+        // Si no hay SCRIPT_NAME (CLI), usar valor por defecto
+        return '/agenda3c/' . ltrim($ruta, '/');
+    }
+    
+    $script_path = $_SERVER['SCRIPT_NAME'];
+    $script_dir = dirname($script_path);
+    
+    // Normalizar separadores
+    $script_dir = str_replace('\\', '/', $script_dir);
+    
+    // Eliminar barras al inicio y final
+    $script_dir = trim($script_dir, '/');
+    
+    if (empty($script_dir) || $script_dir === '.') {
+        // Si estamos en la raíz del servidor
+        return '/' . ltrim($ruta, '/');
+    }
+    
+    // Dividir en partes
+    $partes = explode('/', $script_dir);
+    
+    // Buscar 'agenda3c' en el path
+    $idx = array_search('agenda3c', $partes);
+    
+    if ($idx !== false) {
+        // Construir path desde la raíz hasta agenda3c
+        $base_path = '/' . implode('/', array_slice($partes, 0, $idx + 1));
+    } else {
+        // Si no se encuentra 'agenda3c', usar todo el directorio del script
+        $base_path = '/' . $script_dir;
+    }
+    
+    // Asegurar que termine con /
+    $base_path = rtrim($base_path, '/') . '/';
+    
+    return $base_path . ltrim($ruta, '/');
 }
 
 // Función para obtener la URL base del proyecto (sin subdirectorios)

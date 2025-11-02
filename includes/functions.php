@@ -32,7 +32,9 @@ function validarSesion() {
     }
     
     if (!isset($_SESSION['nivel']) || !isset($_SESSION['ci'])) {
-        header("Location: /pages/login.php");
+        // Usar path() para rutas dinámicas
+        require_once __DIR__ . '/../config/paths.php';
+        header("Location: " . path('pages/login.php'));
         exit();
     }
 }
