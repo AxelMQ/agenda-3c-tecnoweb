@@ -85,7 +85,7 @@ if (!empty($usuarios)) {
             <td>' . $usuario['per_email'] . '</td>
             <td>' . $usuario['per_telf'] . '</td>
             <td>
-                <a href="/pages/personas.php?opcion=3&per_cod=' . $usuario['per_cod'] . '" class="btn btn-warning">Editar</a>
+                <a href="' . path('pages/personas.php') . '?opcion=3&per_cod=' . $usuario['per_cod'] . '" class="btn btn-warning">Editar</a>
             </td>
         </tr>';
     }
