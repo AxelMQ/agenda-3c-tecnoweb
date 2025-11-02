@@ -1,90 +1,112 @@
 {
-  "personas": [
-    {
-      "per_cod": "3924689",
-      "per_nom": "Evans",
-      "per_appm": "Balcazar Veizaga",
-      "per_prof": "Estudiante",
-      "per_telf": "33522310",
-      "per_cel": "710-76685",
-      "per_email": "evansbv@gmail.com",
-      "per_dir": "Av. Humberto S. R. #220",
-      "per_fnac": "1975-08-29",
-      "per_lnac": "Puerto Suarez",
-      "per_foto": null,
-      "per_est": true,
-      "grup_cod": 2
-    },
-    {
-      "per_cod": "3885821",
-      "per_nom": "Erick",
-      "per_appm": "Ureña Inarra",
-      "per_prof": "Estudiante",
-      "per_telf": "3885821",
-      "per_cel": "770-09255",
-      "per_email": "ericksaurio@yahoo.com",
-      "per_dir": "Santos Dumont 5to anillo",
-      "per_fnac": "1975-01-25",
-      "per_lnac": "Santa Cruz",
-      "per_foto": null,
-      "per_est": true,
-      "grup_cod": 1
-    },
-    {
-      "per_cod": "4012065",
-      "per_nom": "Jose Manuel",
-      "per_appm": "Colque Paulasanz",
-      "per_prof": "Estudiante",
-      "per_telf": "33522210",
-      "per_cel": "710-99465",
-      "per_email": "josemanuel@gmail.com",
-      "per_dir": "Av. 1ro de Mayo #1520",
-      "per_fnac": "1975-05-14",
-      "per_lnac": "Santa Cruz",
-      "per_foto": null,
-      "per_est": true,
-      "grup_cod": 1
-    }
-  ],
-  "grupos": [
-    {
-      "grup_cod": 1,
-      "grup_name": "Amigos",
-      "grup_descrip": "Actividades de Amigos",
-      "grup_est": true
-    },
-    {
-      "grup_cod": 2,
-      "grup_name": "Propietario",
-      "grup_descrip": "Actividades del Propietario",
-      "grup_est": true
-    }
-  ],
-  "permisos": [
-    {
-      "per_cod": "3924689",
-      "grup_cod": 2,
-      "perm_pass": "654321",
-      "perm_fini": "2021-01-01",
-      "perm_ffin": "2021-12-31",
-      "perm_est": true
-    },
-    {
-      "per_cod": "3885821",
-      "grup_cod": 1,
-      "perm_pass": "123456",
-      "perm_fini": "2021-01-01",
-      "perm_ffin": "2021-12-31",
-      "perm_est": true
-    },
-    {
-      "per_cod": "4012065",
-      "grup_cod": 1,
-      "perm_pass": "123456",
-      "perm_fini": "2021-01-01",
-      "perm_ffin": "2021-12-31",
-      "perm_est": true
-    }
-  ]
+    "personas": [
+        {
+            "per_cod": "3924689",
+            "per_nom": "Evans",
+            "per_appm": "Balcazar Veizaga",
+            "per_prof": "Estudiante",
+            "per_telf": "33522310",
+            "per_cel": "710-76685",
+            "per_email": "evansbv@gmail.com",
+            "per_dir": "Av. Humberto S. R. #220",
+            "per_fnac": "1975-08-29",
+            "per_lnac": "Puerto Suarez",
+            "per_foto": null,
+            "per_est": true,
+            "grup_cod": 2
+        },
+        {
+            "per_cod": "3885821",
+            "per_nom": "Erick",
+            "per_appm": "Ureña Inarra",
+            "per_prof": "Estudiante",
+            "per_telf": "3885821",
+            "per_cel": "770-09255",
+            "per_email": "ericksaurio@yahoo.com",
+            "per_dir": "Santos Dumont 5to anillo",
+            "per_fnac": "1975-01-25",
+            "per_lnac": "Santa Cruz",
+            "per_foto": null,
+            "per_est": true,
+            "grup_cod": 1
+        },
+        {
+            "per_cod": "4012065",
+            "per_nom": "Jose Manuel",
+            "per_appm": "Colque Paulasanz",
+            "per_prof": "Estudiante",
+            "per_telf": "33522210",
+            "per_cel": "710-99465",
+            "per_email": "josemanuel@gmail.com",
+            "per_dir": "Av. 1ro de Mayo #1520",
+            "per_fnac": "1975-05-14",
+            "per_lnac": "Santa Cruz",
+            "per_foto": null,
+            "per_est": true,
+            "grup_cod": 1
+        },
+        {
+            "per_cod": "14085848",
+            "per_nom": "Axel",
+            "per_appm": "Mamani",
+            "per_prof": "estudiante",
+            "per_telf": "121212",
+            "per_cel": "14085848",
+            "per_email": "fulanito@gmai.com",
+            "per_dir": "dwd",
+            "per_fnac": "2025-11-18",
+            "per_lnac": "qdw",
+            "per_foto": "foto_690766a56bf8c_1762092709.png",
+            "per_est": true,
+            "grup_cod": 1
+        }
+    ],
+    "grupos": [
+        {
+            "grup_cod": 1,
+            "grup_name": "Amigos",
+            "grup_descrip": "Actividades de Amigos",
+            "grup_est": true
+        },
+        {
+            "grup_cod": 2,
+            "grup_name": "Propietario",
+            "grup_descrip": "Actividades del Propietario",
+            "grup_est": true
+        }
+    ],
+    "permisos": [
+        {
+            "per_cod": "3924689",
+            "grup_cod": 2,
+            "perm_pass": "654321",
+            "perm_fini": "2021-01-01",
+            "perm_ffin": "2021-12-31",
+            "perm_est": true
+        },
+        {
+            "per_cod": "3885821",
+            "grup_cod": 1,
+            "perm_pass": "123456",
+            "perm_fini": "2021-01-01",
+            "perm_ffin": "2021-12-31",
+            "perm_est": true
+        },
+        {
+            "per_cod": "4012065",
+            "grup_cod": 1,
+            "perm_pass": "123456",
+            "perm_fini": "2021-01-01",
+            "perm_ffin": "2021-12-31",
+            "perm_est": true
+        },
+        {
+            "per_cod": "14085848",
+            "grup_cod": 1,
+            "perm_pass": "12345678",
+            "perm_fini": "2025-11-02",
+            "perm_ffin": "2026-11-02",
+            "perm_est": true
+        }
+    ]
 }
-

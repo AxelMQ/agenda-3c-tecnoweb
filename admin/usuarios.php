@@ -8,15 +8,17 @@
 require_once __DIR__ . '/../includes/functions.php';
 require_once __DIR__ . '/../includes/auth.php';
 
+require_once __DIR__ . '/../config/paths.php';
+
 // Verificar que sea propietario
 validarSesion();
 if (!esPropietario()) {
-    header("Location: /pages/login.php");
+    header("Location: " . path('pages/login.php'));
     exit();
 }
 
 $titulo = "Gestión de Usuarios - Agenda Personal 3C";
-$path = 'http://localhost/agenda3c';
+$path = obtenerRutaBase();
 
 // Procesar acciones
 if ($_SERVER['REQUEST_METHOD'] == 'POST') {
@@ -52,10 +54,10 @@ $usuarios = obtenerUsuarios();
 
 // Generar menú
 $menu_items = [
-    ['name' => 'Inicio', 'url' => '/pages/index.php'],
-    ['name' => 'Personas', 'url' => '/pages/personas.php'],
-    ['name' => 'Usuarios', 'url' => '/admin/usuarios.php'],
-    ['name' => 'Salir', 'url' => '/includes/logout.php']
+    ['name' => 'Inicio', 'url' => path('pages/index.php')],
+    ['name' => 'Personas', 'url' => path('pages/personas.php')],
+    ['name' => 'Usuarios', 'url' => path('admin/usuarios.php')],
+    ['name' => 'Salir', 'url' => path('includes/logout.php')]
 ];
 
 $menu = generarMenu($menu_items, $path);
