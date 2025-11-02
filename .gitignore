@@ -1,0 +1,52 @@
+# Archivos de configuración local (pueden contener credenciales)
+config/servidor.php
+config/servidor_docente.php
+*.local.php
+
+# Archivos subidos por usuarios (NO subir al repo)
+uploads/fotos/*
+!uploads/fotos/.gitkeep
+
+# Logs y archivos temporales
+*.log
+*.tmp
+*.temp
+error_log
+access_log
+
+# Archivos del sistema operativo
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Archivos del IDE
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Archivos de backup
+*.bak
+*.backup
+*.old
+
+# Node modules (si se usa npm)
+node_modules/
+package-lock.json
+
+# Archivos de entorno
+.env
+.env.local
+.env.*.local
+
+# Archivos de sesión PHP
+sessions/
+
+# Archivos de cache
+cache/
+tmp/
+
+# Documentación generada
+docs/_build/
+
