@@ -1,82 +1,101 @@
-# 🚀 Instrucciones para Subir al Servidor del Docente
+# 🚀 Guía de Despliegue - Servidor del Docente
 
-## 📋 Pasos para Subir la Aplicación:
+## 📋 Pasos para Subir la Aplicación
 
-### 1. **Configurar FileZilla:**
-- **Servidor:** mail.tecnoweb.org.bo
-- **Usuario:** tu_usuario_grupo (ej: grupo01sc)
-- **Contraseña:** tu_password_grupo (ej: grup001grup001)
-- **Puerto:** 21 (FTP)
+### 1. Conectar con FileZilla
 
-### 2. **Subir Archivos:**
-- Subir toda la carpeta `agenda3c/` al directorio `/inf513/tu_grupo/`
-- Asegurarse de que todos los archivos se suban correctamente
-- **IMPORTANTE:** Mantener la estructura de carpetas
+- **Servidor**: `mail.tecnoweb.org.bo`
+- **Usuario**: `tu_usuario_grupo` (ej: `grupo01sc`)
+- **Contraseña**: `tu_password_grupo` (ej: `grup001grup001`)
+- **Puerto**: `21` (FTP)
 
-### 3. **Configurar Base de Datos en el Servidor:**
-- Acceder al panel de control del servidor (cPanel/Plesk)
-- Crear la base de datos `db_agenda3c`
-- Crear un usuario para la base de datos
-- Ejecutar el script `database/crear_base_datos.php` en el servidor
+### 2. Subir Archivos
 
-### 4. **Configurar Credenciales del Servidor:**
-- Editar `config/servidor_docente.php`
-- Cambiar `tu_usuario_grupo` por tu usuario real
-- Cambiar `tu_password_grupo` por tu contraseña real
+1. Conectar con FileZilla
+2. Navegar al directorio `/inf513/tu_grupo/`
+3. Subir **TODA** la carpeta `agenda3c/`
+4. Asegurarse de mantener la estructura de carpetas
 
-### 5. **URLs de Acceso:**
-- **Local:** http://localhost/agenda3c
-- **Servidor:** http://mail.tecnoweb.org.bo/inf513/tu_grupo/agenda3c
+### 3. Configurar Permisos (Importante)
 
-### 6. **Verificación:**
-- Acceder a `verificar_servidor.php` para verificar la configuración
-- Probar que la aplicación funcione en el servidor
-- Verificar que la base de datos esté creada
-- Probar el login con las credenciales
+Después de subir, configurar permisos de la carpeta de fotos:
 
-## 🔧 Solución de Problemas:
+**Desde FileZilla:**
+- Click derecho en `uploads/fotos/`
+- "Permisos de archivo"
+- Marcar: **755** o **777** (escribible)
 
-### Si no funciona en el servidor:
-1. **Verificar permisos de archivos** (755 para carpetas, 644 para archivos)
-2. **Verificar configuración de base de datos** en `config/servidor_docente.php`
-3. **Verificar rutas** en `config/paths.php`
-4. **Revisar logs de error** del servidor
-5. **Ejecutar `verificar_servidor.php`** para diagnóstico
-
-### Credenciales de Prueba:
-- **Propietario:** CI: 3924689, Password: 654321
-- **Amigo 1:** CI: 3885821, Password: 123456
-- **Amigo 2:** CI: 4012065, Password: 123456
-- **Axel Mamani:** CI: 14085848, Password: 12
-
-## 📁 Estructura del Proyecto:
-```
-agenda3c/
-├── admin/usuarios.php
-├── assets/css/style.css
-├── config/
-│   ├── database.php
-│   ├── paths.php
-│   └── servidor_docente.php
-├── database/crear_base_datos.php
-├── includes/
-│   ├── auth.php
-│   ├── functions.php
-│   └── logout.php
-├── pages/
-│   ├── index.php
-│   ├── login.php
-│   └── menu.php
-├── templates/layout.html
-├── index.php
-└── verificar_servidor.php
+O desde SSH:
+```bash
+chmod 755 uploads/fotos/
 ```
 
-## ✅ Checklist para el Servidor:
+### 4. Acceder a la Aplicación
+
+**URL**: `http://mail.tecnoweb.org.bo/inf513/tu_grupo/agenda3c/`
+
+### 5. Probar Funcionalidades
+
+1. **Login**: CI `3924689`, Password `654321`
+2. **Ir a "Personas"**: Ver listado de amigos
+3. **Modificar un amigo**: Cambiar datos y subir foto
+4. **Verificar**: Que la foto se muestre correctamente
+
+---
+
+## ⚠️ Importante: Sistema JSON
+
+**Este sistema NO requiere MySQL.**
+
+- ✅ Los datos están en `database/data.json`
+- ✅ Se crea automáticamente si no existe
+- ✅ No necesitas configurar base de datos
+- ✅ Solo asegúrate de que `uploads/fotos/` tenga permisos de escritura
+
+---
+
+## 🔧 Solución de Problemas
+
+### Problema: "No se pueden subir fotos"
+**Solución:**
+- Verificar permisos de `uploads/fotos/` (debe ser 755 o 777)
+- Verificar que la carpeta existe
+
+### Problema: "Las fotos no se muestran"
+**Solución:**
+- Verificar que las fotos están en `uploads/fotos/`
+- Verificar permisos de lectura (644 para archivos)
+
+### Problema: "Error al leer JSON"
+**Solución:**
+- Verificar que `database/data.json` existe
+- Verificar permisos de lectura del archivo
+
+---
+
+## ✅ Checklist Final
+
 - [ ] Archivos subidos correctamente
-- [ ] Base de datos creada
-- [ ] Script de BD ejecutado
-- [ ] Credenciales configuradas
-- [ ] Permisos de archivos correctos
-- [ ] Aplicación funcionando
-- [ ] Login probado
+- [ ] Permisos de `uploads/fotos/` configurados (755)
+- [ ] Aplicación accesible en la URL
+- [ ] Login funcionando
+- [ ] Listado de amigos visible
+- [ ] Modificar amigo funcionando
+- [ ] Subir foto funcionando
+- [ ] Fotos se muestran correctamente
+
+---
+
+## 📝 Nota Técnica
+
+El sistema usa **JSON en lugar de MySQL** para simplificar el despliegue. Funciona exactamente igual pero sin necesidad de configurar base de datos.
+
+**Ventajas:**
+- ✅ Instalación inmediata
+- ✅ Sin configuración de BD
+- ✅ Fácil de respaldar (solo copiar `data.json`)
+- ✅ Funciona en cualquier servidor con PHP
+
+---
+
+**🎯 Listo para entregar después de probar en el servidor**

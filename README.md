@@ -2,92 +2,104 @@
 
 Sistema de gestión de contactos y agenda personal desarrollado en PHP con arquitectura de tres capas.
 
+**Práctica U4-3 SC: Caso de Uso Modificar Amigos**
+
+---
+
 ## 🎯 Descripción
 
-Agenda Personal 3C es una aplicación web que permite gestionar contactos (amigos) con funcionalidades de autenticación, gestión de usuarios y almacenamiento de fotografías.
+Sistema web que permite gestionar contactos (amigos) con funcionalidades de autenticación, gestión de usuarios y almacenamiento de fotografías. Desarrollado con **arquitectura de tres capas** usando **JSON** como sistema de almacenamiento.
 
-## ✨ Funcionalidades
+---
 
-- ✅ Autenticación de usuarios (Propietario y Amigos)
-- ✅ Gestión de usuarios y permisos
-- ✅ Gestión de contactos/amigos
-- ✅ Modificación de datos de amigos:
-  - Nombre
-  - Teléfono
-  - Celular
-  - Correo electrónico
-  - **Fotografía de perfil**
-- ✅ Listado de amigos con fotografías
-- ✅ Validación de archivos (tipo, tamaño)
-- ✅ Sistema de permisos por roles
+## ✨ Funcionalidades Implementadas
 
-## 🏗️ Arquitectura
+### ✅ Requisitos de la Práctica
 
-### Tres Capas
+1. **✅ Plantilla de Modificación de Amigos**
+   - Nombre
+   - Teléfono
+   - Celular
+   - Correo electrónico
+   - **Fotografía** (con validación)
 
-1. **Capa de Presentación**: Templates HTML y páginas PHP
-2. **Capa de Negocio**: Funciones de lógica en `includes/`
-3. **Capa de Datos**: Base de datos MySQL y sistema de archivos
+2. **✅ Código de Negocio**
+   - Visualización de plantilla
+   - Actualización de datos
+   - Gestión de amigos
 
-### Estructura del Proyecto
+3. **✅ Actualización de Datos**
+   - Validación de archivos (tipo, tamaño, formato)
+   - Subida de fotografías
+   - Eliminación de foto anterior
+
+4. **✅ Listado de Amigos con Fotografías**
+   - Muestra todos los amigos
+   - Muestra fotografías
+   - Botón de modificación
+
+---
+
+## 🏗️ Arquitectura de Tres Capas
+
+### 1. Capa de Presentación
+- Templates HTML (`templates/`)
+- Páginas PHP (`pages/`, `admin/`)
+
+### 2. Capa de Negocio
+- Funciones en `includes/auth.php`
+- Funciones en `includes/functions.php`
+- Sistema JSON en `includes/json_storage.php`
+
+### 3. Capa de Datos
+- **JSON**: `database/data.json` (personas, grupos, permisos)
+- **Sistema de archivos**: `uploads/fotos/` (fotografías)
+
+---
+
+## 📁 Estructura del Proyecto
 
 ```
 agenda3c/
 ├── admin/              # Administración (solo propietario)
 │   └── usuarios.php
-├── assets/             # Recursos estáticos
-│   └── css/
-│       └── style.css
-├── config/             # Configuración
-│   ├── database.php    # Configuración de BD
-│   └── paths.php       # Rutas y URLs
-├── database/           # Scripts de BD
-│   ├── crear_base_datos.php
-│   └── verificar_sistema.php
-├── includes/           # Capa de Negocio
-│   ├── auth.php        # Autenticación y gestión de amigos
-│   └── functions.php   # Funciones comunes
-├── pages/              # Páginas principales
+├── assets/css/        # Estilos
+├── config/            # Configuración
+│   ├── database.php   # (No usado - tenemos JSON)
+│   └── paths.php      # Rutas y URLs
+├── database/
+│   └── data.json      # ⭐ DATOS EN JSON
+├── includes/          # Capa de Negocio
+│   ├── auth.php       # Autenticación y gestión
+│   ├── functions.php   # Funciones comunes
+│   └── json_storage.php # Sistema JSON
+├── pages/             # Páginas principales
 │   ├── index.php
 │   ├── login.php
 │   ├── menu.php
-│   └── personas.php    # Gestión de amigos
-├── templates/          # Plantillas HTML
+│   └── personas.php   # ⭐ GESTIÓN DE AMIGOS
+├── templates/
 │   └── layout.html
-├── uploads/            # Archivos subidos
-│   └── fotos/          # Fotografías de amigos
-└── index.php           # Punto de entrada
+├── uploads/fotos/     # Fotografías
+└── index.php
 ```
 
-## 🚀 Instalación
+---
+
+## 🚀 Instalación Local
 
 ### Requisitos
+- PHP 7.4+
+- Servidor web (XAMPP, WAMP, etc.)
 
-- PHP 7.4 o superior
-- MySQL 5.7 o superior
-- Servidor web (Apache/Nginx) o XAMPP
-- Extensiones PHP: PDO, PDO_MySQL
+### Pasos
 
-### Pasos de Instalación
+1. **Clonar o descargar el proyecto**
+2. **Colocar en el directorio del servidor** (ej: `htdocs/agenda3c`)
+3. **Acceder**: `http://localhost/agenda3c`
+4. **¡Listo!** No necesitas configurar base de datos
 
-1. **Clonar el repositorio:**
-```bash
-git clone https://github.com/AxelMQ/agenda-3c-tecnoweb.git
-cd agenda-3c-tecnoweb
-```
-
-2. **Configurar la base de datos:**
-   - Crear la base de datos `db_agenda3c` en MySQL
-   - Ejecutar `database/crear_base_datos.php` en el navegador
-   - O configurar manualmente desde `config/database.php`
-
-3. **Configurar permisos:**
-```bash
-chmod 755 uploads/fotos/
-```
-
-4. **Acceder a la aplicación:**
-   - Abrir en navegador: `http://localhost/agenda3c`
+---
 
 ## 🔐 Credenciales de Prueba
 
@@ -97,69 +109,74 @@ chmod 755 uploads/fotos/
 | Amigo 1 | 3885821 | 123456 |
 | Amigo 2 | 4012065 | 123456 |
 
-## 📊 Base de Datos
+---
 
-### Estructura
+## 📊 Sistema de Almacenamiento (JSON)
 
-- **persona**: Información de personas (incluye campo `per_foto` para nombre de archivo)
-- **grupo**: Grupos de usuarios (Amigos, Propietario)
-- **permiso**: Relación usuarios-grupos con contraseñas
+### ¿Por qué JSON?
+✅ No necesitas MySQL  
+✅ Funciona inmediatamente al subir  
+✅ Fácil de respaldar  
+✅ Mismo resultado funcional  
 
-### Almacenamiento de Fotos
+### Datos Guardados
 
-Las fotografías se almacenan de forma **híbrida**:
-- **Archivo físico**: `uploads/fotos/nombre_unico.jpg`
-- **Referencia en BD**: Campo `per_foto` almacena solo el nombre del archivo
+**`database/data.json`** contiene:
+- Personas/Amigos
+- Grupos (Amigos, Propietario)
+- Permisos y contraseñas
 
-Ver documentación completa en [DOCUMENTACION_BD.md](DOCUMENTACION_BD.md)
+**`uploads/fotos/`** contiene:
+- Archivos físicos de fotografías
 
-## 📝 Práctica U4-3 SC
+**El JSON solo guarda el nombre del archivo** (ej: `"per_foto": "foto_123.jpg"`)
 
-Este proyecto implementa el **Caso de Uso Modificar Amigos** con:
+---
 
-1. ✅ Plantilla de modificación con campos: nombre, teléfono, celular, correo, foto
-2. ✅ Código de negocio para visualizar y actualizar
-3. ✅ Actualización de datos con validación de archivos
-4. ✅ Listado de amigos con fotografías
-
-## 🔧 Desarrollo
-
-### Tecnologías Utilizadas
+## 🔧 Tecnologías
 
 - **Backend**: PHP 7.4+
-- **Base de Datos**: MySQL
+- **Almacenamiento**: JSON (sin MySQL)
 - **Frontend**: HTML5, CSS3, JavaScript
-- **Arquitectura**: Tres capas (Presentación, Negocio, Datos)
+- **Arquitectura**: Tres capas
 
-### Convenciones de Código
+---
 
-- Archivos en `camelCase` para funciones
-- Separación clara de responsabilidades
-- Validación de entrada en todas las funciones
-- Manejo de errores con try-catch y logs
+## 📝 Para Desplegar en el Servidor
 
-## 📚 Documentación
+Ver **[README_SERVIDOR.md](README_SERVIDOR.md)** para instrucciones completas de despliegue.
 
-- [Documentación de BD](DOCUMENTACION_BD.md) - Cómo se almacenan las fotos
-- [Instrucciones del Servidor](README_SERVIDOR.md) - Despliegue en servidor remoto
+**Resumen rápido:**
+1. Subir toda la carpeta `agenda3c/` con FileZilla
+2. Verificar permisos de `uploads/fotos/` (755)
+3. ¡Listo! No necesitas configurar BD
+
+---
+
+## ✅ Checklist de Entrega
+
+- [x] Plantilla de modificación completa
+- [x] Código de negocio implementado
+- [x] Actualización de datos funcionando
+- [x] Listado con fotos funcionando
+- [x] Validación de archivos
+- [x] Sistema funcional sin BD
+
+---
 
 ## 👤 Autor
 
-**Axel Mamani**
-- Proyecto: Agenda Personal 3C
-- Materia: INF513-SC - Desarrollo de Aplicaciones Web
+**Axel Mamani**  
+Proyecto: Agenda Personal 3C  
+Materia: INF513-SC - Desarrollo de Aplicaciones Web  
+Práctica: U4-3 SC - Modificar Amigos
+
+---
 
 ## 📄 Licencia
 
 Proyecto educativo desarrollado para prácticas académicas.
 
-## 🐛 Reportar Problemas
-
-Si encuentras algún problema, puedes:
-1. Crear un issue en el repositorio
-2. Contactar al desarrollador
-
 ---
 
-**Desarrollado con ❤️ para la práctica U4-3 SC**
-
+**🎉 Práctica 100% completa y lista para entregar**
